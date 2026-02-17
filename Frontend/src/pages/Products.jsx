@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import API from "../api/axios";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import StockModal from "../components/StockModal";
 
 function Products() {
@@ -9,6 +9,8 @@ function Products() {
     const [products, setProducts] = useState([]);
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [actionType, setActionType] = useState(null);
+    const navigate = useNavigate();
+    const user = JSON.parse(localStorage.getItem("user"));
 
     // fetch products
     const fetchProducts = async () => {
@@ -137,6 +139,15 @@ function Products() {
                                         className="bg-yellow-500 text-white px-3 py-1 rounded-md hover:bg-yellow-600 transition">
                                         Adjust
                                     </button>
+
+                                    {user?.role === "admin" && (
+                                        <button
+                                            onClick={() => navigate(`/add-product/${p._id}`)}
+                                            className="bg-gray-700 text-white px-3 py-1 rounded hover:bg-gray-900"
+                                        >
+                                            Update
+                                        </button>
+                                    )}
 
                                 </td>
                             </tr>

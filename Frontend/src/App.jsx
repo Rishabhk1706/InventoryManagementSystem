@@ -29,6 +29,7 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/products" element={<Products />} />
           <Route path="/add-product" element={<AddProduct />} />
+          <Route path="/add-product/:id" element={<AddProduct />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/deadstock" element={<DeadStock />} />
           <Route path="/create-staff" element={<CreateStaff />} />

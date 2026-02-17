@@ -36,21 +36,26 @@ exports.getProduct = async (req, res) => {
     }
 };
 
-
 // UPDATE PRODUCT
 exports.updateProduct = async (req, res) => {
     try {
-        const product = await Product.findByIdAndUpdate(
-            req.params.id,
+        const { id } = req.params;
+
+        const updatedProduct = await Product.findByIdAndUpdate(
+            id,
             req.body,
-            { new: true }
-        );
-        res.json(product);
+            { returnDocument: "after" }
+        ).populate("supplier");
+
+        if (!updatedProduct)
+            return res.status(404).json({ message: "Product not found" });
+
+        res.json(updatedProduct);
+
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
 };
-
 
 // DELETE PRODUCT
 exports.deleteProduct = async (req, res) => {
